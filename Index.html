@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Police Chase 3D</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Rajdhani:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Màn hình lỗi mạng -->
+<div id="pcNetworkError" role="alert" aria-live="assertive">
+  <div class="pcNetTitle">⚠️ Game bị lỗi</div>
+  <div class="pcNetText">
+    Hãy kiểm tra mạng Wi-Fi của bạn hoặc trực tuyến của bạn
+  </div>
+  <button type="button" id="pcNetworkRestart">Restart game</button>
+</div>
+
+<script src="js/network.js"></script>
+<script src="js/error-handler.js"></script>
+
+<!-- Game -->
+<div id="c"></div>
+
+<div id="hud" class="p">
+  <div id="rd">Trận 1</div>
+  <div>Tội phạm</div>
+  <div class="bar"><i id="hc" style="background:#e11"></i></div>
+  <div>Cảnh sát</div>
+  <div class="bar"><i id="hp" style="background:#26f"></i></div>
+  <div id="inf"></div>
+  <div id="odo"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="fps" class="p">FPS</div>
+<div id="sirtxt"></div>
+<div id="absb">ABS</div>
+
+<button id="rpx">✖ Thoát xem lại</button>
+<button id="gbtn" style="display:none">⏸ STOP</button>
+
+<button class="b" id="callb" style="display:none">📞 Gọi điện</button>
+
+<div id="peds">
+  <div class="pd" id="pdc">CÔN</div>
+  <div class="pd" id="pdb">PHANH</div>
+  <div class="pd" id="pdg">GAS</div>
+</div>
+
+<div id="runw">
+  <div id="fsp">0</div>
+  <div id="stam"><i id="stami"></i></div>
+  <button id="runb">RUN</button>
+</div>
+
+<button id="talkb">🚦</button>
+<button id="carb">🚪 Xuống xe</button>
+<button id="boardb">🚗 Lên xe</button>
+<button id="hoodb">⬆️</button>
+<button id="hornb">🎺</button>
+<button id="dlb">💡</button>
+<button id="pbtn">🅿️</button>
+<button id="camb">📷</button>
+<button id="spb">SPORT: OFF</button>
+
+<div id="msg" class="p"></div>
+<div id="bw" class="p">
+  <div id="bar"><i></i></div>
+</div>
+
+<div id="api" class="p"></div>
+
+<div id="gauges" class="p">
+  <canvas id="rpm" width="170" height="170"></canvas>
+  <canvas id="spd" width="230" height="230"></canvas>
+</div>
+
+<div id="mc">
+  <div class="tb" id="gas" data-k="KeyW">GAS</div>
+  <div class="tb" id="brk" data-k="KeyS">PHANH</div>
+  <div class="tb" id="lt" data-k="KeyA">&lt;</div>
+  <div class="tb" id="rt" data-k="KeyD">&gt;</div>
+  <div class="tb" id="gm">−</div>
+  <div class="tb" id="gp">+</div>
+  <div id="joy"><i id="jk"></i></div>
+</div>
+
+<!-- Menu chính -->
+<div id="menu" class="ov">
+  <h1 id="mtitle">🚔 POLICE CHASE 3D</h1>
+  <div class="sir">🚨 ĐANG BẬT SIREN & ĐÈN CẢNH SÁT 🚨</div>
+  <div id="mi">Bạn là cảnh sát. Tông xe tội phạm để trừ máu.</div>
+  <div>W/S ga-phanh · A/D lái · E lên số · Q xuống số</div>
+
+  <button class="b mb" id="go">Play</button>
+  <button class="b mb" id="pcUserDataBtn">👤 Người dùng</button>
+  <button class="b mb" id="mch">🎁 Phần thưởng Giáng sinh</button>
+  <button class="b mb" id="mg">📖 Hướng dẫn chơi</button>
+  <button class="b mb" id="mf">🛣️ Đường thẳng</button>
+  <button class="b mb" id="mfi">🔥 Lửa cháy</button>
+  <button class="b mb" id="ml">🏎️ Cảnh sát vs Lamborghini</button>
+  <button class="b mb" id="ms">Settings</button>
+  <button class="b mb" id="mu">Nâng cấp xe</button>
+  <button class="b mb" id="ma">About</button>
+  <button class="b mb" id="mx">Exit</button>
+  <button class="b" id="rs">Restart game</button>
+</div>
+
+<!-- Loading -->
+<div id="ld" class="ov" style="display:none">
+  <h1>Loading</h1>
+  <div class="lb"><i id="lbi"></i></div>
+  <div id="lt2">Đang tải... 0%</div>
+</div>
+
+<!-- Tạm dừng -->
+<div id="pm" class="ov" style="display:none">
+  <h1>TẠM DỪNG</h1>
+  <button class="b mb" id="pc">Tiếp tục chơi</button>
+  <button class="b mb" id="ps">Cài đặt</button>
+  <button class="b mb" id="pq">Thoát khỏi trận</button>
+</div>
+
+<!-- Các màn hình khác của game -->
+<div id="ab" class="ov" style="display:none">
+  <h1>ABOUT</h1>
+  <div>Police Chase 3D — bạn là cảnh sát đuổi bắt tội phạm.</div>
+  <button class="b" id="abk">Quay lại</button>
+</div>
+
+<div id="bye" class="ov" style="display:none">
+  <h1>Đã thoát game</h1>
+  <button class="b" id="byb">Quay lại menu</button>
+</div>
+
+<div id="rw" class="ov" style="display:none">
+  <h1 id="rwt">Thắng trận 1</h1>
+  <div id="rw1"></div>
+  <div id="rw2"></div>
+  <div id="rw4"></div>
+  <div id="rw3"></div>
+  <div id="rw5"></div>
+  <button class="b mb" id="rpl">Xem lại</button>
+  <button class="b mb" id="rn">Chơi trận tiếp theo</button>
+  <button class="b mb" id="rq2">Thoát khỏi trận</button>
+</div>
+
+<!-- Cài đặt -->
+<div id="set" class="ov">
+  <h1>SETTING</h1>
+  <div>Game</div><div class="row" id="rg"></div>
+  <div>Chất lượng</div><div class="row" id="rq"></div>
+  <div>Tầm nhìn</div><div class="row" id="rv"></div>
+  <div>Bóng đổ</div><div class="row" id="rsh"></div>
+  <div>LIMIT FPS</div><div class="row" id="rfl"></div>
+  <div class="row">
+    <button class="b" id="bf">SHOW FPS: ON</button>
+    <button class="b" id="bs">FULL SCREEN: OFF</button>
+  </div>
+  <div class="row"><button class="b" id="bl">🌐 Language</button></div>
+  <div class="row"><button class="b" id="blay">BỐ CỤC NÚT: 1</button></div>
+  <div class="row"><button class="b" id="bmir">TRUY CẬP XEM KÍNH: TẮT</button></div>
+  <div>Siren</div><div class="row" id="rsr"></div>
+  <div class="row"><button class="b" id="bss">HIỆN SIREN TRÊN GAME: TẮT</button></div>
+  <div class="row"><button class="b" id="babs">ABS: BẬT</button></div>
+  <div>Số chiếc xe phát hiện từ xa và gần</div><div class="row" id="rc"></div>
+  <div class="row">
+    <button class="b" id="bg">GEARBOX: TỰ BẤM</button>
+    <button class="b" id="bq">BẮT GIỮ XUỐNG XE: BẬT</button>
+    <button class="b" id="bn">SỐ KM/H: TẮT</button>
+  </div>
+  <button id="bsp" style="display:none"></button>
+  <button class="b" id="cl">CLOSE</button>
+</div>
+
+<!-- Three.js và game engine -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/game.js"></script>
+
+<!-- Service / Dyno -->
+<div id="pcExitFade"></div>
+<div id="pcService">
+  <div class="svc-wrap">
+    <h2>🔧 SERVICE · DYNO TEST</h2>
+    <div class="svc-lamps"><i></i><i></i><i></i><i></i></div>
+    <div class="svc-screen">
+      <div class="svc-stats">
+        <div class="svc-stat"><b id="svcRPM">900</b><small>RPM</small></div>
+        <div class="svc-stat"><b id="svcHP">0</b><small>HP</small></div>
+        <div class="svc-stat"><b id="svcMN">0.0</b><small>TORQUE</small></div>
+      </div>
+      <canvas id="svcChart" width="900" height="260"></canvas>
+    </div>
+    <div class="svc-pipes"><i></i><i></i><i></i><i></i></div>
+    <div class="svc-actions">
+      <button class="b" id="svcGas">GAS · GIỮ</button>
+      <button class="b" id="svcExit">EXIT · VỀ NÂNG CẤP XE</button>
+    </div>
+  </div>
+</div>
+<script src="js/service-update.js"></script>
+
+<!-- Data Services -->
+<div id="pcDataHub">
+  <div class="pcPanel">
+    <div class="pcDataTitle">☁️ DATA SERVICES</div>
+    <div class="pcDataLine"><span>💰 Tiền data lưu</span><b id="pcDataMoney">0$</b></div>
+    <div class="pcDataLine"><span>👤 Người dùng</span><b id="pcDataUser">Người chơi</b></div>
+    <div class="pcDataLine"><span>🏁 Trận</span><b id="pcDataRound">1</b></div>
+    <div class="pcDataLine"><span>🚘 Xe LV</span><b id="pcDataCarLv">0</b></div>
+    <div class="pcDataLine"><span>☁️ Đám mây trên game</span><b id="pcDataCloud">Lưu trên thiết bị</b></div>
+    <button class="b pcDataBtn" id="pcResetOpen">🗑️ Reset Data</button>
+    <button class="b pcDataBtn" id="pcChooseOpen">📂 Chọn Data</button>
+    <button class="b pcDataBtn" id="pcDataBack">Quay lại</button>
+  </div>
+</div>
+
+<div id="pcResetHub">
+  <div class="pcPanel">
+    <div class="pcDataTitle">⚠️ RESET DATA</div>
+    <div>Chắc chắn bạn có nên reset data không?</div>
+    <button class="b pcDataBtn" id="pcResetNo">Không</button>
+    <button class="b pcDataBtn" id="pcResetBackupWipe">Có, lưu vào Chọn Data và mất hết</button>
+    <button class="b pcDataBtn" id="pcResetWipe">Có, xóa luôn</button>
+    <button class="b pcDataBtn" id="pcResetBackupKeep">Có, mà giữ trong Chọn Data không mất hết</button>
+    <button class="b pcDataBtn" id="pcResetThanks">Không, cảm ơn</button>
+  </div>
+</div>
+
+<div id="pcChooseHub">
+  <div class="pcPanel">
+    <div class="pcDataTitle">📂 CHỌN DATA</div>
+    <div>Các bản lưu được tạo bằng lựa chọn giữ data trong Chọn Data.</div>
+    <div id="pcBackupList"></div>
+    <button class="b pcDataBtn" id="pcChooseBack">Quay lại</button>
+  </div>
+</div>
+<script src="js/data-services.js"></script>
+
+</body>
+</html>
